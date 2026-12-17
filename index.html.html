@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'OCCITANE 聖誕香氛尋禮記</title>
+    <style>
+        /* ========== 設計變數與基礎設定 ========== */
+        :root {
+            --brand-green: #0f3b2c;
+            --brand-green-dark: #09261c;
+            --brand-green-light: #1a5440;
+            --brand-gold: #d4a644;
+            --brand-gold-light: #f0cf7b;
+            --cream-bg: #f8f5ee;
+            --cream-card: #fffdf9;
+            --rose-soft: #f4d6dc;
+            --rose-deep: #b85d70;
+            --neroli-soft: #f5e6cc;
+            --neroli-deep: #b58338;
+            --oak-soft: #d9e2dc;
+            --oak-deep: #3d5a4c;
+            --text-dark: #2c2825;
+            --text-muted: #6a625a;
+            --shadow-soft: 0 12px 32px rgba(15, 59, 44, 0.12);
+            --shadow-gold: 0 8px 24px rgba(212, 166, 68, 0.28);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --transition-smooth: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: "Noto Serif TC", "Songti TC", "PMingLiU", "PingFang TC", "Microsoft JhengHei", serif;
+            background: radial-gradient(circle at top center, #1b4d3b 0%, var(--brand-green) 55%, var(--brand-green-dark) 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.65;
+        }
+
+        /* ========== 雪花飄落畫布 ========== */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ========== 主容器與卡片 ========== */
+        .app-wrapper {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px 40px;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--cream-bg);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .brand-logo {
+            font-size: 1.65rem;
+            letter-spacing: 0.22em;
+            font-weight: 600;
+            color: var(--brand-gold-light);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            letter-spacing: 0.35em;
+            opacity: 0.88;
+            margin-top: 2px;
+        }
+
+        .card-stage {
+            width: 100%;
+            max-width: 720px;
+            background: var(--cream-card);
+            border-radius: var(--radius-lg);
+            border: 1.5px solid rgba(212, 166, 68, 0.45);
+            box-shadow: var(--shadow-soft), 0 0 0 6px rgba(248, 245, 238, 0.12);
+            padding: 36px 28px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        /* 四角金色裝飾線 */
+        .card-stage::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(212, 166, 68, 0.28);
+            border-radius: 13px;
+            pointer-events: none;
+        }
+
+        /* 畫面切換動畫 */
+        .screen {
+            display: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        .screen.active {
+            display: block;
+            animation: screenFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes screenFadeIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== 歡迎畫面 ========== */
+        .welcome-screen {
+            text-align: center;
+            padding: 12px 8px;
+        }
+
+        .wreath-icon {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 16px;
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .main-title {
+            font-size: clamp(1.65rem, 4.5vw, 2.25rem);
+            color: var(--brand-green);
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .holiday-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(212, 166, 68, 0.16), rgba(212, 166, 68, 0.06));
+            border: 1px solid rgba(212, 166, 68, 0.5);
+            color: #8f681b;
+            font-size: 0.82rem;
+            letter-spacing: 0.12em;
+            padding: 4px 16px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        .welcome-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto 28px;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        .preview-dots {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .mini-pill {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            background: #f4f0e6;
+            color: var(--text-dark);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .dot-swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        /* ========== 按鈕設計 ========== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--brand-green-light) 0%, var(--brand-green) 100%);
+            color: var(--cream-bg);
+            border: 1.5px solid var(--brand-gold);
+            padding: 14px 36px;
+            border-radius: 999px;
+            font-size: 1.05rem;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-gold);
+            transition: var(--transition-smooth);
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(212, 166, 68, 0.38);
+            background: linear-gradient(135deg, #21664e 0%, #124534 100%);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: transparent;
+            color: var(--brand-green);
+            border: 1.5px solid var(--brand-green);
+            padding: 11px 24px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            letter-spacing: 0.06em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(15, 59, 44, 0.08);
+            transform: translateY(-1px);
+        }
+
+        /* ========== 問答進度條 ========== */
+        .progress-wrap {
+            margin-bottom: 26px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #e9e3d5;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 25%;
+            background: linear-gradient(90deg, var(--brand-gold) 0%, var(--brand-green-light) 100%);
+            border-radius: 999px;
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* ========== 題目與選項 ========== */
+        .question-title {
+            font-size: clamp(1.25rem, 3.2vw, 1.55rem);
+            color: var(--brand-green);
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .question-sub {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+            text-align: left;
+            padding: 18px 20px;
+            background: #faf7f0;
+            border: 1.5px solid rgba(212, 166, 68, 0.35);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover {
+            border-color: var(--brand-gold);
+            background: #fff9eb;
+            transform: translateX(4px);
+            box-shadow: 0 6px 18px rgba(212, 166, 68, 0.18);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, #134635 0%, #0f3b2c 100%);
+            border-color: var(--brand-gold);
+            color: var(--cream-bg);
+            transform: scale(0.985);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .option-btn.selected .option-desc {
+            color: rgba(248, 245, 238, 0.85);
+        }
+
+        .option-icon {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            background: rgba(212, 166, 68, 0.15);
+            transition: var(--transition-smooth);
+        }
+
+        .option-btn.selected .option-icon {
+            background: rgba(240, 207, 123, 0.28);
+        }
+
+        .option-content {
+            flex: 1;
+        }
+
+        .option-title {
+            font-size: 1.02rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .option-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .nav-row {
+            margin-top: 22px;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .btn-back {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            cursor: pointer;
+            padding: 6px 10px;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            transition: color 0.2s;
+        }
+
+        .btn-back:hover {
+            color: var(--brand-green);
+        }
+
+        /* ========== 拆禮盒互動畫面 ========== */
+        .unbox-screen {
+            text-align: center;
+            padding: 18px 8px 26px;
+        }
+
+        .unbox-hint {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        .gift-box-stage {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gift-box-svg {
+            width: 190px;
+            height: 190px;
+            transition: transform 0.35s ease;
+            filter: drop-shadow(0 14px 20px rgba(15, 59, 44, 0.22));
+            animation: giftShake 2.6s ease-in-out infinite;
+        }
+
+        .gift-box-stage:hover .gift-box-svg {
+            transform: scale(1.06);
+        }
+
+        .gift-lid {
+            transform-origin: center bottom;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+        }
+
+        .gift-box-stage.opening .gift-box-svg {
+            animation: none;
+        }
+
+        .gift-box-stage.opening .gift-lid {
+            transform: translateY(-95px) rotate(-18deg);
+            opacity: 0;
+        }
+
+        .sparkle-burst {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gift-box-stage.opening .sparkle-burst {
+            opacity: 1;
+            animation: burstPop 0.9s ease forwards;
+        }
+
+        @keyframes giftShake {
+            0%, 82%, 100% { transform: rotate(0deg); }
+            85% { transform: rotate(-4deg) scale(1.03); }
+            90% { transform: rotate(4deg) scale(1.03); }
+            95% { transform: rotate(-2deg); }
+        }
+
+        @keyframes burstPop {
+            0% { transform: scale(0.4); opacity: 0; }
+            45% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+
+        /* ========== 結果揭曉畫面 ========== */
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-kicker {
+            display: inline-block;
+            font-size: 0.8rem;
+            letter-spacing: 0.16em;
+            color: #8f681b;
+            background: rgba(212, 166, 68, 0.15);
+            padding: 4px 14px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        .result-title {
+            font-size: clamp(1.4rem, 3.8vw, 1.85rem);
+            color: var(--brand-green);
+            font-weight: 700;
+        }
+
+        .result-subtitle {
+            font-size: 0.88rem;
+            letter-spacing: 0.18em;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 24px;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .product-visual {
+            background: linear-gradient(180deg, #f3efe4 0%, #ebe5d6 100%);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(212, 166, 68, 0.25);
+        }
+
+        .product-svg {
+            width: 100%;
+            max-width: 240px;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.12));
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        .price-now {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--brand-green);
+        }
+
+        .price-value {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .note-tag {
+            font-size: 0.78rem;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            font-weight: 500;
+        }
+
+        .reason-text {
+            font-size: 0.94rem;
+            color: var(--text-dark);
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.7;
+        }
+
+        /* 賀卡小語區 */
+        .greeting-card-box {
+            background: linear-gradient(135deg, #fffaf0 0%, #f7f0e1 100%);
+            border: 1px dashed rgba(212, 166, 68, 0.75);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .greeting-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #8f681b;
+            letter-spacing: 0.1em;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        .greeting-copy-btn {
+            background: rgba(212, 166, 68, 0.18);
+            border: none;
+            color: #6f4e10;
+            font-size: 0.76rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        .greeting-copy-btn:hover {
+            background: rgba(212, 166, 68, 0.34);
+        }
+
+        .greeting-quote {
+            font-size: 0.96rem;
+            color: var(--brand-green);
+            line-height: 1.75;
+            font-style: italic;
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* ========== 三款比較區塊 ========== */
+        .compare-section {
+            margin-top: 26px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(212, 166, 68, 0.35);
+            display: none;
+            animation: screenFadeIn 0.45s ease forwards;
+        }
+
+        .compare-section.open {
+            display: block;
+        }
+
+        .compare-title {
+            text-align: center;
+            font-size: 1.15rem;
+            color: var(--brand-green);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .compare-card {
+            background: #faf7f0;
+            border: 1.5px solid rgba(0, 0, 0, 0.07);
+            border-radius: var(--radius-md);
+            padding: 14px 12px;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .compare-card.recommended {
+            border-color: var(--brand-gold);
+            background: #fffaf0;
+            box-shadow: 0 6px 18px rgba(212, 166, 68, 0.22);
+        }
+
+        .rec-ribbon {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brand-green);
+            color: var(--brand-gold-light);
+            font-size: 0.7rem;
+            padding: 2px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        .compare-card svg {
+            width: 110px;
+            height: auto;
+            margin: 6px auto 8px;
+            display: block;
+        }
+
+        .compare-name {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--brand-green);
+            margin-bottom: 2px;
+        }
+
+        .compare-en {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            margin-bottom: 6px;
+        }
+
+        .compare-price {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        .compare-desc {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.5;
+        }
+
+        /* ========== 聯繫方式表單區塊 ========== */
+        .lead-form-box {
+            background: linear-gradient(135deg, #f9f6ef 0%, #f1ebdd 100%);
+            border: 1.5px solid rgba(212, 166, 68, 0.5);
+            border-radius: var(--radius-md);
+            padding: 22px 20px;
+            margin-top: 24px;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        .lead-form-title {
+            font-size: 1.08rem;
+            color: var(--brand-green);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .lead-form-sub {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--brand-green);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid rgba(15, 59, 44, 0.22);
+            border-radius: var(--radius-sm);
+            background: #ffffff;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--brand-gold);
+            box-shadow: 0 0 0 3px rgba(212, 166, 68, 0.2);
+        }
+
+        .form-group input[readonly] {
+            background: #efeae0;
+            color: #4f4841;
+            font-weight: 600;
+            cursor: default;
+        }
+
+        .form-submit-row {
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .form-status {
+            margin-top: 10px;
+            font-size: 0.84rem;
+            text-align: center;
+            min-height: 20px;
+        }
+
+        .form-status.success {
+            color: #1a5440;
+            font-weight: 600;
+        }
+
+        .form-status.error {
+            color: #a93226;
+            font-weight: 600;
+        }
+
+        /* ========== Toast 提示 ========== */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--brand-green-dark);
+            color: var(--cream-bg);
+            border: 1px solid var(--brand-gold);
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ========== 頁尾 ========== */
+        .app-footer {
+            margin-top: 20px;
+            text-align: center;
+            color: rgba(248, 245, 238, 0.65);
+            font-size: 0.76rem;
+            letter-spacing: 0.08em;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        }
+
+        /* ========== RWD 響應式 ========== */
+        @media (max-width: 680px) {
+            .card-stage {
+                padding: 26px 18px;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .compare-card {
+                display: grid;
+                grid-template-columns: 92px 1fr;
+                align-items: center;
+                text-align: left;
+                gap: 12px;
+                padding: 14px;
+            }
+
+            .compare-card svg {
+                width: 88px;
+                margin: 0;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景雪花飄落畫布 -->
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="app-wrapper">
+        <!-- 品牌頂部標題 -->
+        <header class="brand-header">
+            <div class="brand-logo">L’OCCITANE</div>
+            <div class="brand-sub">EN PROVENCE</div>
+        </header>
+
+        <!-- 主互動卡片 -->
+        <main class="card-stage">
+            <!-- 畫面 1：歡迎畫面 -->
+            <section id="screen-welcome" class="screen active welcome-screen">
+                <!-- 聖誕花環 SVG -->
+                <svg class="wreath-icon" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="60" cy="60" r="42" stroke="#1a5440" stroke-width="10" stroke-dasharray="6 4"/>
+                    <circle cx="60" cy="60" r="42" stroke="#d4a644" stroke-width="2" stroke-dasharray="3 8"/>
+                    <circle cx="60" cy="18" r="6" fill="#d4a644"/>
+                    <circle cx="32" cy="36" r="4" fill="#c94b5a"/>
+                    <circle cx="88" cy="36" r="4" fill="#c94b5a"/>
+                    <circle cx="26" cy="74" r="4" fill="#d4a644"/>
+                    <circle cx="94" cy="74" r="4" fill="#d4a644"/>
+                    <circle cx="60" cy="102" r="4.5" fill="#c94b5a"/>
+                    <!-- 頂部蝴蝶結 -->
+                    <path d="M60 22 C44 10, 36 26, 56 26" fill="#d4a644"/>
+                    <path d="M60 22 C76 10, 84 26, 64 26" fill="#d4a644"/>
+                    <path d="M58 26 L50 40 L57 36 L60 41" fill="#b98a2c"/>
+                    <path d="M62 26 L70 40 L63 36 L60 41" fill="#b98a2c"/>
+                    <!-- 中央四角星 -->
+                    <path d="M60 40 L64 56 L80 60 L64 64 L60 80 L56 64 L40 60 L56 56 Z" fill="#d4a644"/>
+                </svg>
+
+                <div class="holiday-badge">✦ 聖誕限定香氛指南 ✦</div>
+                <h1 class="main-title">聖誕香氛尋禮記</h1>
+                <p class="welcome-desc">
+                    在白雪紛飛的普羅旺斯冬夜裡，透過 4 個溫馨的小問題，<br>
+                    為你心中最重要的人，挑選最契合氣質的歐舒丹聖誕香氛禮盒。
+                </p>
+
+                <div class="preview-dots">
+                    <span class="mini-pill"><span class="dot-swatch" style="background:#7ca38f;"></span>礦鹽橡木</span>
+                    <span class="mini-pill"><span class="dot-swatch" style="background:#e8a1b2;"></span>經典玫瑰</span>
+                    <span class="mini-pill"><span class="dot-swatch" style="background:#e0be83;"></span>橙花蘭花</span>
+                </div>
+
+                <button id="btn-start" class="btn-primary" type="button">
+                    開始尋禮測驗 <span>→</span>
+                </button>
+            </section>
+
+            <!-- 畫面 2：問答畫面 -->
+            <section id="screen-quiz" class="screen">
+                <div class="progress-wrap">
+                    <div class="progress-meta">
+                        <span id="progress-label">問題 1 / 4</span>
+                        <span id="progress-percent">25%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <h2 id="question-title" class="question-title">題目標題</h2>
+                <p id="question-sub" class="question-sub">請選擇最符合的敘述</p>
+
+                <div id="options-container" class="options-list"></div>
+
+                <div class="nav-row">
+                    <button id="btn-back" class="btn-back" type="button">← 返回上一題</button>
+                </div>
+            </section>
+
+            <!-- 畫面 3：拆開聖誕禮盒互動 -->
+            <section id="screen-unbox" class="screen unbox-screen">
+                <div class="holiday-badge">✦ 尋禮完成 ✦</div>
+                <h2 class="main-title" style="font-size:1.6rem;">專屬聖誕禮盒已備妥</h2>
+                <p class="unbox-hint">輕點下方墨綠金邊禮盒，揭曉最適合的香氛組合！</p>
+
+                <div id="gift-box-trigger" class="gift-box-stage" role="button" tabindex="0" aria-label="點擊拆開聖誕禮盒">
+                    <!-- 金色星芒爆裂效果 -->
+                    <svg class="sparkle-burst" viewBox="0 0 200 200" fill="none">
+                        <path d="M100 10 L106 42 L138 30 L118 56 L150 68 L118 76 L132 106 L104 86 L96 118 L86 86 L58 106 L72 76 L40 68 L72 56 L52 30 L84 42 Z" fill="#f0cf7b" opacity="0.85"/>
+                        <circle cx="38" cy="40" r="5" fill="#d4a644"/>
+                        <circle cx="164" cy="45" r="4" fill="#d4a644"/>
+                        <circle cx="48" cy="148" r="4" fill="#f4d6dc"/>
+                        <circle cx="158" cy="138" r="5" fill="#d4a644"/>
+                    </svg>
+
+                    <!-- 聖誕禮盒 SVG -->
+                    <svg class="gift-box-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 盒身 -->
+                        <rect x="36" y="88" width="128" height="90" rx="8" fill="#0f3b2c" stroke="#d4a644" stroke-width="2.5"/>
+                        <rect x="90" y="88" width="20" height="90" fill="#d4a644"/>
+                        <rect x="36" y="88" width="128" height="12" fill="rgba(0,0,0,0.18)"/>
+                        <!-- 盒蓋（點擊後飛起） -->
+                        <g class="gift-lid">
+                            <rect x="28" y="64" width="144" height="30" rx="6" fill="#16523d" stroke="#d4a644" stroke-width="2.5"/>
+                            <rect x="90" y="64" width="20" height="30" fill="#f0cf7b"/>
+                            <!-- 蝴蝶結 -->
+                            <path d="M100 64 C72 26, 42 50, 78 64 Z" fill="#d4a644" stroke="#f0cf7b" stroke-width="1.5"/>
+                            <path d="M100 64 C128 26, 158 50, 122 64 Z" fill="#d4a644" stroke="#f0cf7b" stroke-width="1.5"/>
+                            <circle cx="100" cy="60" r="8" fill="#f0cf7b" stroke="#b58338" stroke-width="1.5"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <button id="btn-unbox-now" class="btn-primary" type="button">點擊拆開禮盒 ✦</button>
+            </section>
+
+            <!-- 畫面 4：結果揭曉 -->
+            <section id="screen-result" class="screen">
+                <div class="result-header">
+                    <span class="result-kicker">✦ 你的命定聖誕推薦 ✦</span>
+                    <h2 id="res-name" class="result-title">普羅旺斯花香禮物組-礦鹽橡木</h2>
+                    <div id="res-en" class="result-subtitle">CHÊNE MINÉRAL</div>
+                </div>
+
+                <div class="result-grid">
+                    <div class="product-visual" id="res-svg-container"></div>
+                    <div>
+                        <div class="price-row">
+                            <span id="res-price" class="price-now">NT$2,980</span>
+                            <span id="res-value" class="price-value">（價值 NT$3,480）</span>
+                        </div>
+                        <div id="res-tags" class="tags-row"></div>
+                        <p id="res-reason" class="reason-text"></p>
+                    </div>
+                </div>
+
+                <!-- 聖誕賀卡小語 -->
+                <div class="greeting-card-box">
+                    <div class="greeting-label">
+                        <span>✎ 推薦聖誕賀卡小語</span>
+                        <button id="btn-copy-greeting" class="greeting-copy-btn" type="button">複製小語</button>
+                    </div>
+                    <p id="res-greeting" class="greeting-quote"></p>
+                </div>
+
+                <!-- 預約體驗／聯繫方式表單 -->
+                <div class="lead-form-box">
+                    <h3 class="lead-form-title">🎁 留下聯繫方式，領取專屬香氛體驗禮</h3>
+                    <p class="lead-form-sub">填寫資料後，我們將為您保留推薦禮盒資訊與專櫃試香邀請。</p>
+
+                    <form id="contact-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="user-name">您的姓名 *</label>
+                                <input id="user-name" name="name" type="text" placeholder="請輸入姓名" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-phone">聯絡電話 *</label>
+                                <input id="user-phone" name="phone" type="tel" placeholder="例如：0912-345-678" required>
+                            </div>
+                            <div class="form-group full">
+                                <label for="user-email">電子信箱 *</label>
+                                <input id="user-email" name="email" type="email" placeholder="example@mail.com" required>
+                            </div>
+                            <div class="form-group full">
+                                <label for="user-gift">測驗推薦禮盒</label>
+                                <input id="user-gift" name="recommendedGift" type="text" readonly>
+                            </div>
+                            <div class="form-group full">
+                                <label for="user-note">備註（想送的對象或賀卡代寫需求，選填）</label>
+                                <textarea id="user-note" name="note" rows="2" placeholder="例如：預計下週五到台北專櫃領取"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-submit-row">
+                            <button id="btn-submit-form" class="btn-primary" type="submit">送出聯繫資料 ✦</button>
+                        </div>
+                        <div id="form-status" class="form-status" aria-live="polite"></div>
+                    </form>
+                </div>
+
+                <div class="result-actions" style="margin-top: 22px;">
+                    <button id="btn-toggle-compare" class="btn-secondary" type="button">顯示所有三款比較</button>
+                    <button id="btn-restart" class="btn-primary" type="button">重新測驗</button>
+                </div>
+
+                <!-- 三款禮盒比較區 -->
+                <div id="compare-section" class="compare-section">
+                    <h3 class="compare-title">三款普羅旺斯花香禮物組比較</h3>
+                    <div id="compare-grid" class="compare-grid"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            L’OCCITANE 聖誕香氛尋禮記 · 本頁面為互動選禮體驗，價格與資訊以實際門市公告為準
+        </footer>
+    </div>
+
+    <div id="toast" class="toast">已複製聖誕賀卡小語！</div>
+
+    <script>
+        /* ========== 1. 產品資料與精緻 SVG 插圖 ========== */
+        const PRODUCTS = {
+            oak: {
+                id: 'oak',
+                name: '普羅旺斯花香禮物組-礦鹽橡木',
+                shortName: '礦鹽橡木',
+                en: 'CHÊNE MINÉRAL',
+                price: 'NT$2,980',
+                valueText: '（價值 NT$3,480）',
+                tags: ['沉穩木質調', '礦鹽清新', '中性質感', '大地與森林'],
+                tagBg: '#dce8e1',
+                tagColor: '#234a39',
+                reason: '你所挑選的對象重視質感、沉穩與內在力量。礦鹽橡木揉合了礦物海鹽的清冽與橡木森林的溫潤木質，不分性別都能散發低調卻令人難忘的大地氣息，是一份充滿品味的聖誕驚喜。',
+                greeting: '「願這抹來自普羅旺斯森林與礦鹽的沉靜香氣，陪你度過每一個需要喘息的冬日。聖誕快樂，願你新的一年從容且堅定。」',
+                summary: '沉穩木質 × 礦鹽清新，中性質感首選，送伴侶或男性親友皆宜。'
+            },
+            rose: {
+                id: 'rose',
+                name: '普羅旺斯花香禮物組-玫瑰',
+                shortName: '經典玫瑰',
+                en: 'ROSE',
+                price: 'NT$2,580',
+                valueText: '（價值 NT$3,000）',
+                tags: ['浪漫花香調', '經典優雅', '溫柔甜美', '法式女人味'],
+                tagBg: '#f9e1e6',
+                tagColor: '#9b3f54',
+                reason: '溫柔浪漫、值得被深深寵愛的她，最適合經典不敗的玫瑰香氛禮盒。粉嫩瓶身承載著普羅旺斯玫瑰的細膩花香，每一次噴灑與護手，都像被法式優雅與溫暖愛意輕輕擁抱。',
+                greeting: '「就像盛開在普羅旺斯的溫柔玫瑰，你的存在總讓日常閃閃發光。聖誕快樂，願你永遠被愛與美好香氣包圍！」',
+                summary: '浪漫花香 × 經典優雅，甜美法式風情，送摯愛或閨蜜最動人。'
+            },
+            neroli: {
+                id: 'neroli',
+                name: '普羅旺斯花香禮物組-橙花蘭花',
+                shortName: '橙花蘭花',
+                en: 'NÉROLI ORCHIDÉE',
+                price: 'NT$2,580',
+                valueText: '（價值 NT$3,000）',
+                tags: ['清甜柑橘花香', '明亮柔美', '氣質出眾', '平易近人'],
+                tagBg: '#f7ebd4',
+                tagColor: '#8d6220',
+                reason: '擁有明亮笑容與優雅氣質的她，與橙花蘭花再契合不過。明亮清甜的柑橘橙花交織柔美蘭花，迷人而不甜膩，是一份絕不踩雷、讓所有人聞了都會會心一笑的聖誕好禮。',
+                greeting: '「謝謝你總是像冬日暖陽一樣，為身邊的人帶來明亮的好心情。願這份清甜的橙花蘭花香，陪伴你迎接閃耀的聖誕節！」',
+                summary: '清甜柑橘 × 柔美蘭花，氣質明亮不挑人，送同事或女性長輩首選。'
+            }
+        };
+
+        /**
+         * 動態產生對應三款香氛禮盒的精緻 SVG 插圖
+         * 包含墨綠金邊禮盒背景、香氛紙盒、香水瓶與護手霜
+         */
+        function getProductSVG(id) {
+            const palette = {
+                oak: {
+                    boxBg: '#cfe0d4',
+                    boxText: '#2c4a3c',
+                    bottleTint: '#e3e8e2',
+                    cap: '#b9934c',
+                    creamBody: '#dce8df',
+                    label: 'CHÊNE',
+                    label2: 'MINÉRAL'
+                },
+                rose: {
+                    boxBg: '#f5ccd6',
+                    boxText: '#3a2229',
+                    bottleTint: '#f7e6ea',
+                    cap: '#232020',
+                    creamBody: '#f7dce3',
+                    label: 'ROSE',
+                    label2: ''
+                },
+                neroli: {
+                    boxBg: '#efe0c9',
+                    boxText: '#3c3022',
+                    bottleTint: '#f5ebd8',
+                    cap: '#232020',
+                    creamBody: '#f2e3cc',
+                    label: 'NÉROLI',
+                    label2: 'ORCHIDÉE'
+                }
+            }[id];
+
+            return `
+            <svg class="product-svg" viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${PRODUCTS[id].name}">
+                <!-- 後方墨綠金邊聖誕禮盒 -->
+                <rect x="28" y="18" width="146" height="122" rx="6" fill="#0f3b2c" stroke="#d4a644" stroke-width="4"/>
+                <path d="M28 50 L101 86 L174 50" fill="none" stroke="#d4a644" stroke-width="3.5"/>
+
+                <!-- 香水外紙盒 -->
+                <rect x="52" y="42" width="54" height="132" rx="3" fill="${palette.boxBg}" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+                <text x="79" y="64" text-anchor="middle" font-size="6.5" font-weight="700" fill="${palette.boxText}" letter-spacing="0.5">L'OCCITANE</text>
+                <text x="79" y="102" text-anchor="middle" font-size="8.5" font-weight="700" fill="${palette.boxText}">${palette.label}</text>
+                ${palette.label2 ? `<text x="79" y="113" text-anchor="middle" font-size="7.5" font-weight="700" fill="${palette.boxText}">${palette.label2}</text>` : ''}
+
+                <!-- 護手霜軟管 -->
+                <g transform="translate(148, 56)">
+                    <rect x="14" y="0" width="16" height="10" rx="2" fill="#fcfaf5" stroke="#ccc4b6" stroke-width="0.8"/>
+                    <path d="M11 10 L33 10 L42 118 L2 118 Z" fill="#fcfaf5" stroke="#d4ccc0" stroke-width="1"/>
+                    <path d="M8 46 L36 46 L39 88 L5 88 Z" fill="${palette.creamBody}"/>
+                    <text x="22" y="64" text-anchor="middle" font-size="5.5" font-weight="700" fill="${palette.boxText}">L'OCCITANE</text>
+                    <text x="22" y="76" text-anchor="middle" font-size="6" font-weight="700" fill="${palette.boxText}">${palette.label}</text>
+                    <rect x="2" y="114" width="40" height="5" rx="1.5" fill="#e6dfd3"/>
+                </g>
+
+                <!-- 玻璃香水瓶 -->
+                <g transform="translate(96, 48)">
+                    <!-- 瓶蓋與噴頭 -->
+                    <rect x="17" y="0" width="22" height="22" rx="3" fill="${palette.cap}"/>
+                    <rect x="14" y="20" width="28" height="6" rx="2" fill="#d4b36a" opacity="${id === 'oak' ? '1' : '0.3'}"/>
+                    <!-- 瓶身 -->
+                    <rect x="2" y="26" width="52" height="102" rx="12" fill="rgba(255,255,255,0.68)" stroke="#d5cfc2" stroke-width="1.5"/>
+                    <!-- 內部香氛液體 -->
+                    <rect x="6" y="42" width="44" height="82" rx="9" fill="${palette.bottleTint}" opacity="0.85"/>
+                    <!-- 瓶身白色標籤 -->
+                    <rect x="10" y="60" width="36" height="44" rx="2" fill="rgba(255,255,255,0.88)"/>
+                    <text x="28" y="74" text-anchor="middle" font-size="5.2" font-weight="700" fill="${palette.boxText}">L'OCCITANE</text>
+                    <text x="28" y="88" text-anchor="middle" font-size="6.8" font-weight="700" fill="${palette.boxText}">${palette.label}</text>
+                    ${palette.label2 ? `<text x="28" y="96" text-anchor="middle" font-size="5.8" font-weight="700" fill="${palette.boxText}">${palette.label2}</text>` : ''}
+                </g>
+
+                <!-- 底部柔影 -->
+                <ellipse cx="122" cy="180" rx="76" ry="6" fill="rgba(0,0,0,0.08)"/>
+            </svg>`;
+        }
+
+        /* ========== 2. 測驗題目設計（共 4 題） ========== */
+        const QUESTIONS = [
+            {
+                title: '這份聖誕禮物，你想送給誰呢？',
+                sub: '想想對方的個性與你們的關係',
+                options: [
+                    { icon: '🌲', title: '沉穩質感派／伴侶或男性親友', desc: '喜歡低調有品味的日常儀式感', scores: { oak: 3, rose: 0, neroli: 1 } },
+                    { icon: '🌹', title: '浪漫溫柔派／摯愛或閨蜜', desc: '鍾愛法式優雅、甜美細膩的花香', scores: { oak: 0, rose: 3, neroli: 1 } },
+                    { icon: '✨', title: '氣質明亮派／同事或女性長輩', desc: '親切大方、笑容總能點亮周遭', scores: { oak: 0, rose: 1, neroli: 3 } }
+                ]
+            },
+            {
+                title: '對方平時的穿搭或居家風格是？',
+                sub: '從生活細節感受最適合的香氛調性',
+                options: [
+                    { icon: '🧥', title: '簡約中性風', desc: '大地色系、亞麻材質、俐落線條', scores: { oak: 3, rose: 0, neroli: 1 } },
+                    { icon: '🎀', title: '經典優雅風', desc: '柔粉奶油色、精緻飾品、浪漫氛圍', scores: { oak: 0, rose: 3, neroli: 1 } },
+                    { icon: '🌼', title: '清新氣質風', desc: '暖白淺米色、明亮採光、清爽俐落', scores: { oak: 1, rose: 0, neroli: 3 } }
+                ]
+            },
+            {
+                title: '你希望這份禮物帶給對方的感覺？',
+                sub: '想像對方拆開禮物並聞到香氣的瞬間',
+                options: [
+                    { icon: '🍃', title: '放鬆療癒與沉靜力量', desc: '像漫步在寧靜的冬日森林裡', scores: { oak: 3, rose: 0, neroli: 1 } },
+                    { icon: '💖', title: '被寵愛與浪漫心動', desc: '彷彿置身法式花海的溫柔擁抱', scores: { oak: 0, rose: 3, neroli: 1 } },
+                    { icon: '☀️', title: '愉悅明亮的好心情', desc: '輕盈清甜，為冬天注入一抹陽光', scores: { oak: 0, rose: 1, neroli: 3 } }
+                ]
+            },
+            {
+                title: '你的聖誕送禮預算考量是？',
+                sub: '兩款皆為歐舒丹聖誕超值限定組合',
+                options: [
+                    { icon: '🎁', title: '預算較充裕，想找高質感中性禮盒', desc: '約 NT$2,980（價值 NT$3,480）', scores: { oak: 3, rose: 0, neroli: 0 } },
+                    { icon: '💝', title: '預算 NT$2,600 內的高 CP 值花香禮盒', desc: 'NT$2,580（價值 NT$3,000）', scores: { oak: 0, rose: 2, neroli: 2 } }
+                ]
+            }
+        ];
+
+        /* ========== 3. 遊戲狀態與 DOM 元素 ========== */
+        let currentStep = 0;
+        let answers = [];
+        let finalWinnerId = 'oak';
+
+        const screens = {
+            welcome: document.getElementById('screen-welcome'),
+            quiz: document.getElementById('screen-quiz'),
+            unbox: document.getElementById('screen-unbox'),
+            result: document.getElementById('screen-result')
+        };
+
+        const progressLabel = document.getElementById('progress-label');
+        const progressPercent = document.getElementById('progress-percent');
+        const progressFill = document.getElementById('progress-fill');
+        const questionTitle = document.getElementById('question-title');
+        const questionSub = document.getElementById('question-sub');
+        const optionsContainer = document.getElementById('options-container');
+        const btnBack = document.getElementById('btn-back');
+        const giftBoxTrigger = document.getElementById('gift-box-trigger');
+        const compareSection = document.getElementById('compare-section');
+        const btnToggleCompare = document.getElementById('btn-toggle-compare');
+        const toast = document.getElementById('toast');
+
+        /* 切換顯示畫面 */
+        function showScreen(name) {
+            Object.values(screens).forEach(el => el.classList.remove('active'));
+            screens[name].classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* 渲染目前題目 */
+        function renderQuestion(step) {
+            const q = QUESTIONS[step];
+            const percent = Math.round(((step + 1) / QUESTIONS.length) * 100);
+            progressLabel.textContent = `問題 ${step + 1} / ${QUESTIONS.length}`;
+            progressPercent.textContent = `${percent}%`;
+            progressFill.style.width = `${percent}%`;
+
+            questionTitle.textContent = q.title;
+            questionSub.textContent = q.sub;
+            btnBack.style.visibility = step === 0 ? 'hidden' : 'visible';
+
+            optionsContainer.innerHTML = '';
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn';
+                if (answers[step] === idx) btn.classList.add('selected');
+
+                btn.innerHTML = `
+                    <span class="option-icon">${opt.icon}</span>
+                    <div class="option-content">
+                        <div class="option-title">${opt.title}</div>
+                        <div class="option-desc">${opt.desc}</div>
+                    </div>
+                `;
+
+                btn.addEventListener('click', () => selectOption(idx, btn));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        /* 選擇選項後自動進入下一題或拆禮盒 */
+        function selectOption(idx, btnEl) {
+            Array.from(optionsContainer.children).forEach(b => b.classList.remove('selected'));
+            btnEl.classList.add('selected');
+            answers[currentStep] = idx;
+
+            setTimeout(() => {
+                if (currentStep < QUESTIONS.length - 1) {
+                    currentStep++;
+                    renderQuestion(currentStep);
+                } else {
+                    calculateWinner();
+                    giftBoxTrigger.classList.remove('opening');
+                    showScreen('unbox');
+                }
+            }, 340);
+        }
+
+        /* 計算最高分禮盒 */
+        function calculateWinner() {
+            const totals = { oak: 0, rose: 0, neroli: 0 };
+            answers.forEach((optIdx, qIdx) => {
+                const sc = QUESTIONS[qIdx].options[optIdx].scores;
+                totals.oak += sc.oak;
+                totals.rose += sc.rose;
+                totals.neroli += sc.neroli;
+            });
+
+            // 依分數高低排序
+            finalWinnerId = Object.keys(totals).sort((a, b) => totals[b] - totals[a])[0];
+        }
+
+        /* 觸發拆開禮盒動畫並顯示結果 */
+        let isOpening = false;
+        function triggerUnbox() {
+            if (isOpening) return;
+            isOpening = true;
+            giftBoxTrigger.classList.add('opening');
+
+            setTimeout(() => {
+                renderResult(finalWinnerId);
+                showScreen('result');
+                isOpening = false;
+            }, 820);
+        }
+
+        /* 渲染結果畫面與三款比較 */
+        function renderResult(id) {
+            const p = PRODUCTS[id];
+            document.getElementById('res-name').textContent = p.name;
+            document.getElementById('res-en').textContent = p.en;
+            document.getElementById('res-price').textContent = p.price;
+            document.getElementById('res-value').textContent = p.valueText;
+            document.getElementById('res-reason').textContent = p.reason;
+            document.getElementById('res-greeting').textContent = p.greeting;
+            document.getElementById('res-svg-container').innerHTML = getProductSVG(id);
+
+            // 自動帶入推薦禮盒至表單欄位，並重設狀態文字
+            const giftInput = document.getElementById('user-gift');
+            if (giftInput) giftInput.value = p.name;
+            const formStatus = document.getElementById('form-status');
+            if (formStatus) {
+                formStatus.textContent = '';
+                formStatus.className = 'form-status';
+            }
+
+            const tagsEl = document.getElementById('res-tags');
+            tagsEl.innerHTML = p.tags.map(t =>
+                `<span class="note-tag" style="background:${p.tagBg}; color:${p.tagColor};">${t}</span>`
+            ).join('');
+
+            // 渲染三款比較卡片
+            const compareGrid = document.getElementById('compare-grid');
+            compareGrid.innerHTML = ['oak', 'rose', 'neroli'].map(key => {
+                const item = PRODUCTS[key];
+                const isRec = key === id;
+                return `
+                    <div class="compare-card ${isRec ? 'recommended' : ''}">
+                        ${isRec ? '<span class="rec-ribbon">✦ 最推薦</span>' : ''}
+                        ${getProductSVG(key)}
+                        <div>
+                            <div class="compare-name">${item.shortName}</div>
+                            <div class="compare-en">${item.en}</div>
+                            <div class="compare-price">${item.price} <span style="font-weight:400; font-size:0.74rem; color:#6a625a;">${item.valueText}</span></div>
+                            <p class="compare-desc">${item.summary}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            compareSection.classList.remove('open');
+            btnToggleCompare.textContent = '顯示所有三款比較';
+        }
+
+        /* 複製賀卡小語 */
+        function copyGreeting() {
+            const text = document.getElementById('res-greeting').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製聖誕賀卡小語！');
+            } catch (e) {
+                showToast('請長按或反白複製小語內容');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        /* ========== 4. 綁定事件 ========== */
+        document.getElementById('btn-start').addEventListener('click', () => {
+            currentStep = 0;
+            answers = [];
+            renderQuestion(0);
+            showScreen('quiz');
+        });
+
+        btnBack.addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                renderQuestion(currentStep);
+            }
+        });
+
+        giftBoxTrigger.addEventListener('click', triggerUnbox);
+        giftBoxTrigger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') triggerUnbox();
+        });
+        document.getElementById('btn-unbox-now').addEventListener('click', triggerUnbox);
+
+        btnToggleCompare.addEventListener('click', () => {
+            const isOpen = compareSection.classList.toggle('open');
+            btnToggleCompare.textContent = isOpen ? '收合所有三款比較' : '顯示所有三款比較';
+            if (isOpen) {
+                compareSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
+
+        document.getElementById('btn-copy-greeting').addEventListener('click', copyGreeting);
+
+        document.getElementById('btn-restart').addEventListener('click', () => {
+            currentStep = 0;
+            answers = [];
+            showScreen('welcome');
+        });
+
+        /* ========== 4.5 Google 試算表表單串接（避開 CORS） ========== */
+        // 已填入您部署完成的 Google Apps Script Web App 網址
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbx53fApISvYIIHbA9hQ-rqYY-u5VpCuBeKb8BCjkkrIBD6FzuKjMGpQJhCDf3hpp1BW/exec';
+
+        const contactForm = document.getElementById('contact-form');
+        const btnSubmitForm = document.getElementById('btn-submit-form');
+        const formStatus = document.getElementById('form-status');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                // 檢查是否尚未填入 GAS 部署網址
+                if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+                    formStatus.textContent = '請先將程式碼中的 GAS_WEB_APP_URL 替換為您的 Google Apps Script 部署網址。';
+                    formStatus.className = 'form-status error';
+                    return;
+                }
+
+                // 整理要寫入 Google 試算表的欄位（須與 gas_backend.gs 對應）
+                const payload = {
+                    name: document.getElementById('user-name').value.trim(),
+                    phone: document.getElementById('user-phone').value.trim(),
+                    email: document.getElementById('user-email').value.trim(),
+                    recommendedGift: document.getElementById('user-gift').value.trim(),
+                    note: document.getElementById('user-note').value.trim()
+                };
+
+                btnSubmitForm.disabled = true;
+                btnSubmitForm.textContent = '資料傳送中...';
+                formStatus.textContent = '';
+                formStatus.className = 'form-status';
+
+                try {
+                    // 使用 mode: 'no-cors' 與 text/plain 避開瀏覽器對 GAS 的 CORS OPTIONS 預檢錯誤
+                    await fetch(GAS_WEB_APP_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'text/plain;charset=utf-8'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    formStatus.textContent = '✦ 已成功送出您的聯繫資料，感謝您的參與！';
+                    formStatus.className = 'form-status success';
+                    showToast('聯繫資料已成功寫入！');
+                    contactForm.reset();
+                    // 保留目前測驗結果的推薦禮盒名稱
+                    document.getElementById('user-gift').value = PRODUCTS[finalWinnerId].name;
+                } catch (err) {
+                    console.error('表單送出失敗:', err);
+                    formStatus.textContent = '傳送時發生錯誤，請檢查網路連線或稍後再試。';
+                    formStatus.className = 'form-status error';
+                } finally {
+                    btnSubmitForm.disabled = false;
+                    btnSubmitForm.textContent = '送出聯繫資料 ✦';
+                }
+            });
+        }
+
+        /* ========== 5. 原生 Canvas 雪花飄落動畫 ========== */
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let snowflakes = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createSnowflakes(count = 55) {
+            snowflakes = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2.8 + 1.2,
+                speedY: Math.random() * 0.8 + 0.35,
+                speedX: Math.random() * 0.5 - 0.25,
+                alpha: Math.random() * 0.55 + 0.25
+            }));
+        }
+
+        function animateSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            snowflakes.forEach(f => {
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(248, 245, 238, ${f.alpha})`;
+                ctx.fill();
+
+                f.y += f.speedY;
+                f.x += f.speedX;
+
+                if (f.y > canvas.height + 6) {
+                    f.y = -6;
+                    f.x = Math.random() * canvas.width;
+                }
+                if (f.x > canvas.width + 6) f.x = -6;
+                if (f.x < -6) f.x = canvas.width + 6;
+            });
+            requestAnimationFrame(animateSnow);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            createSnowflakes();
+            animateSnow();
+        });
+    </script>
+</body>
+</html>
